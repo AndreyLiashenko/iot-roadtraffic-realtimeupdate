@@ -122,7 +122,7 @@
       "fieldConfig": { "defaults": { "unit": "ops" } },
       "targets": [
         {
-          "expr": "rate(message_processing_seconds_count[2m]) or rate(db_write_seconds_count[2m])",
+          "expr": "rate(messages_processed_total[2m]) or rate(message_processing_seconds_count[2m]) or rate(db_write_seconds_count[2m])",
           "legendFormat": "{{consumer_name}}",
           "refId": "A"
         }

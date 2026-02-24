@@ -78,6 +78,18 @@ services:
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
 
+  consumer-fuzzy-trainer:
+    build: .
+    container_name: consumer_fuzzy_trainer
+    depends_on: [kafka]
+    volumes:
+      - ./:/app
+    ports:
+      - "9105:9105"   # Metrics for trainer
+    command: ["python", "consumer_fuzzy_trainer.py"]
+    environment:
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:29092
+
   # --- Consumer Services with Gunicorn ---
   consumer-sut:
     build: .
@@ -101,7 +113,6 @@ services:
     command: ["python", "consumer_sut_fuzzy.py"]
     environment:
       - KAFKA_BOOTSTRAP_SERVERS=kafka:29092
-      - KAFKA_TOPIC=traffic_updates
 
   consumer-recalc:
     build: .
